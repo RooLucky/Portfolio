@@ -9,14 +9,14 @@ export function ProfileBubble() {
   return (
     <div className="relative size-64 sm:size-72 shrink-0">
       <div className="bubble-spin absolute inset-0 overflow-hidden border-2 border-foreground/60 bg-[#fdf2f6]">
-        <div className="bubble-counter absolute -inset-[20%]">
+        <div className="bubble-counter absolute -inset-[11%]">
           <Image
-            src="/images/6x6.jpg"
+            src="/images/myown.jpg"
             alt="Portrait of Alro John"
             fill
             priority
-            sizes="(min-width: 640px) 400px, 340px"
-            className="object-cover object-[50%_40%]"
+            sizes="(min-width: 640px) 340px, 340px"
+            className="-translate-x-[4%] object-cover"
           />
         </div>
       </div>
