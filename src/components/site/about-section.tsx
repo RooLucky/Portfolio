@@ -57,7 +57,7 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className={`${sectionWidth} flex min-h-svh scroll-mt-20 flex-col justify-center py-24`}
+      className={`${sectionWidth} flex min-h-svh scroll-mt-15 flex-col justify-center`}
     >
       <RevealGroup stagger={0.14}>
         <Reveal
@@ -76,7 +76,11 @@ export function AboutSection() {
         >
           <RevealWords text="Building software for real clients." />
         </Reveal>
-        <Reveal as="p" kind="up" className="mt-6 text-lg leading-relaxed font-medium">
+        <Reveal
+          as="p"
+          kind="up"
+          className="mt-6 text-lg leading-relaxed font-medium"
+        >
           {resume.summary}
         </Reveal>
         <Reveal
@@ -106,10 +110,19 @@ export function AboutSection() {
           ))}
         </Reveal>
 
-        <Reveal kind="fade" stagger={0.2} className="mt-12 grid gap-14 md:grid-cols-2">
+        <Reveal
+          kind="fade"
+          stagger={0.2}
+          className="mt-12 grid gap-14 md:grid-cols-2"
+        >
           <Reveal kind="fade" stagger={0.12}>
             <Heading icon={Briefcase}>Experience</Heading>
-            <Reveal as="ol" kind="fade" stagger={0.15} className="relative space-y-6 pl-6">
+            <Reveal
+              as="ol"
+              kind="fade"
+              stagger={0.15}
+              className="relative space-y-6 pl-6"
+            >
               <Rail />
               {resume.experience.map((job) => (
                 <Reveal
@@ -138,10 +151,21 @@ export function AboutSection() {
 
           <Reveal kind="fade" stagger={0.12}>
             <Heading icon={GraduationCap}>Education</Heading>
-            <Reveal as="ol" kind="fade" stagger={0.15} className="relative space-y-6 pl-6">
+            <Reveal
+              as="ol"
+              kind="fade"
+              stagger={0.15}
+              className="relative space-y-6 pl-6"
+            >
               <Rail />
               {resume.education.map((ed) => (
-                <Reveal as="li" kind="right" stagger={0.08} key={ed.degree} className="relative">
+                <Reveal
+                  as="li"
+                  kind="right"
+                  stagger={0.08}
+                  key={ed.degree}
+                  className="relative"
+                >
                   <Dot />
                   <p className="font-semibold">{ed.degree}</p>
                   <p className="text-muted-foreground">{ed.school}</p>

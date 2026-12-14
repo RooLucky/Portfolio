@@ -1,11 +1,12 @@
 import { ThemeSwitch } from "@/components/theme-switch";
 import { site } from "@/lib/site";
 
-export function SiteHeader() {
+/** `base` prefixes the section links: "" on the home page, "/" on other pages. */
+export function SiteHeader({ base = "" }: { base?: string }) {
   return (
     <header className="sticky top-0 z-20 bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-6">
-        <a href="#home" className="text-lg font-medium">
+        <a href={`${base}#home`} className="text-lg font-medium">
           {site.brand}
         </a>
         <div className="flex items-center gap-10">
@@ -13,7 +14,7 @@ export function SiteHeader() {
             {site.nav.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={`${base}${item.href}`}
                 className="transition-colors hover:text-muted-foreground"
               >
                 {item.label}

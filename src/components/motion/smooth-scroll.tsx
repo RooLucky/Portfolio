@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { ReactLenis, useLenis } from "lenis/react";
 import Snap from "lenis/snap";
 import "lenis/dist/lenis.css";
@@ -19,9 +20,13 @@ const NO_SNAP_QUERY = "(max-width: 767px), (pointer: coarse)";
 
 function SectionSnap() {
   const lenis = useLenis();
+  // Snap only on the home page: its sections are exactly one screen tall.
+  // Other pages (e.g. /systems-built) scroll freely, so stopping mid-gallery
+  // doesn't get pulled back to a section edge.
+  const pathname = usePathname();
 
   useEffect(() => {
-    if (!lenis) return;
+    if (!lenis || pathname !== "/") return;
     const mq = window.matchMedia(NO_SNAP_QUERY);
     let destroy: (() => void) | undefined;
     const update = () => {
@@ -34,7 +39,7 @@ function SectionSnap() {
       mq.removeEventListener("change", update);
       destroy?.();
     };
-  }, [lenis]);
+  }, [lenis, pathname]);
 
   return null;
 }
@@ -50,9 +55,13 @@ function createSnap(lenis: NonNullable<ReturnType<typeof useLenis>>) {
     const sections = Array.from(
       document.querySelectorAll<HTMLElement>("main > section"),
     );
-    // Snap points at each section's top AND bottom, so stopping near the end of
-    // a tall section settles there instead of yanking you back to its top.
-    snap.addElements(sections, { align: ["start", "end"] });
+    // The hero sits just below the sticky header, so its own top edge is 80px
+    // down the page. Snap it to the page's very top instead, so "Home" locks
+    // in like a magnet with the header fully shown.
+    snap.add(0);
+    // Snap points at each other section's top AND bottom, so stopping near the
+    // end of a tall section settles there instead of yanking back to its top.
+    snap.addElements(sections.slice(1), { align: ["start", "end"] });
     // The very bottom of the page (footer flush with the screen's bottom edge).
     const footer = document.querySelector<HTMLElement>("body footer");
     if (footer) snap.addElement(footer, { align: "end" });

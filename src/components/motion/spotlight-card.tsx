@@ -73,9 +73,9 @@ export function StaggerList({ className, children }: { className?: string; child
           observer.disconnect();
         }
       },
-      // Shrink the viewport to its top 8% strip: the section only intersects
-      // it once its top edge has scrolled up to (almost) the top of the screen.
-      { rootMargin: "0px 0px -92% 0px" },
+      // Shrink the viewport to its top 20% strip: the section only intersects
+      // it once its top edge is in the top fifth of the screen (past the sticky header).
+      { rootMargin: "0px 0px -80% 0px" },
     );
     observer.observe(section);
     return () => observer.disconnect();

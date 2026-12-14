@@ -18,7 +18,7 @@ export default function Home() {
         <section
           id="home"
           aria-labelledby="hero-title"
-          className={`${sectionWidth} flex min-h-[calc(100svh_-_5rem)] flex-col justify-center gap-16 py-4 md:py-16`}
+          className={`${sectionWidth} flex min-h-[calc(100svh_-_5rem)] scroll-mt-20 flex-col justify-center gap-16 py-4 md:py-12`}
         >
           <div className="flex flex-col-reverse items-center justify-between gap-10 md:flex-row">
             <div className="max-w-sm text-center md:text-left">

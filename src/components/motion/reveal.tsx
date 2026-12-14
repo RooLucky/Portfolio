@@ -21,7 +21,7 @@ export function useSectionRevealed(ref: React.RefObject<Element | null>) {
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px -92% 0px" },
+      { rootMargin: "0px 0px -80% 0px" },
     );
     observer.observe(section);
     return () => observer.disconnect();

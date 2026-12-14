@@ -10,7 +10,8 @@ import { site } from "@/lib/site";
 const linkClass =
   "text-muted-foreground transition-colors hover:text-foreground";
 
-export function SiteFooter() {
+/** `base` prefixes the section links: "" on the home page, "/" on other pages. */
+export function SiteFooter({ base = "" }: { base?: string }) {
   return (
     <footer id="contact" className="scroll-mt-20 overflow-hidden pt-10">
       <DrawerReveal className="border-t border-border bg-card shadow-[0_-18px_40px_-24px_rgb(0_0_0/0.25)]">
@@ -18,7 +19,7 @@ export function SiteFooter() {
           className={`${sectionWidth} grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr]`}
         >
           <DrawerItem>
-            <a href="#home" className="inline-flex items-center gap-3">
+            <a href={`${base}#home`} className="inline-flex items-center gap-3">
               <Image
                 src="/images/logo.png"
                 alt=""
@@ -49,7 +50,7 @@ export function SiteFooter() {
               <ul className="mt-4 space-y-2">
                 {site.nav.map((item) => (
                   <li key={item.href}>
-                    <a href={item.href} className={linkClass}>
+                    <a href={`${base}${item.href}`} className={linkClass}>
                       {item.label}
                     </a>
                   </li>
@@ -109,7 +110,7 @@ export function SiteFooter() {
               © <CurrentYear /> Alro John Mercado. All rights reserved.
             </p>
             <a
-              href="#home"
+              href={`${base}#home`}
               className={`${linkClass} inline-flex items-center gap-1.5`}
             >
               Back to top
