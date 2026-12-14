@@ -31,7 +31,7 @@ function SectionSnap() {
     let destroy: (() => void) | undefined;
     const update = () => {
       destroy?.();
-      destroy = mq.matches ? undefined : createSnap(lenis);
+      destroy = mq.matches ? undefined : createSnap(lenis, () => update());
     };
     update();
     mq.addEventListener("change", update);
@@ -44,7 +44,10 @@ function SectionSnap() {
   return null;
 }
 
-function createSnap(lenis: NonNullable<ReturnType<typeof useLenis>>) {
+function createSnap(
+  lenis: NonNullable<ReturnType<typeof useLenis>>,
+  snapRecreate?: () => void,
+) {
   {
     const snap = new Snap(lenis, {
       type: "proximity",
@@ -59,13 +62,34 @@ function createSnap(lenis: NonNullable<ReturnType<typeof useLenis>>) {
     // down the page. Snap it to the page's very top instead, so "Home" locks
     // in like a magnet with the header fully shown.
     snap.add(0);
-    // Snap points at each other section's top AND bottom, so stopping near the
-    // end of a tall section settles there instead of yanking back to its top.
-    snap.addElements(sections.slice(1), { align: ["start", "end"] });
+    // Every other section locks in just BELOW the sticky header (its
+    // scroll-margin-top), exactly where the header nav links land — never
+    // behind the header. A bottom point too, so stopping near the end of a
+    // section taller than the screen settles there instead of yanking back.
+    for (const section of sections.slice(1)) {
+      const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+      snap.add(Math.max(0, section.offsetTop - margin));
+      const bottom = section.offsetTop + section.offsetHeight - window.innerHeight;
+      if (bottom > section.offsetTop - margin) snap.add(bottom);
+    }
     // The very bottom of the page (footer flush with the screen's bottom edge).
     const footer = document.querySelector<HTMLElement>("body footer");
     if (footer) snap.addElement(footer, { align: "end" });
-    return () => snap.destroy();
+    // Section positions are absolute numbers, so refresh them when the
+    // window is resized.
+    let timer: number | undefined;
+    const onResize = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        snapRecreate?.();
+      }, 200);
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.clearTimeout(timer);
+      snap.destroy();
+    };
   }
 }
 

@@ -39,7 +39,7 @@ export function CertificationsSection() {
     <section
       id="certifications"
       aria-labelledby="certifications-title"
-      className={`${sectionWidth} flex min-h-svh scroll-mt-20 flex-col justify-center py-24`}
+      className={`${sectionWidth} flex min-h-[calc(100dvh-5rem)] scroll-mt-20 flex-col justify-center py-24`}
     >
       <h2 id="certifications-title" className="text-3xl font-extrabold tracking-tight sm:text-4xl">
         Tools I build with &amp; credentials I&apos;ve earned.
