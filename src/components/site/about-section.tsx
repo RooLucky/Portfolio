@@ -57,7 +57,7 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className={`${sectionWidth} flex min-h-svh scroll-mt-15 flex-col justify-center`}
+      className={`${sectionWidth} flex min-h-svh scroll-mt-15 flex-col justify-center md:pt-10 pt-4`}
     >
       <RevealGroup stagger={0.14}>
         <Reveal

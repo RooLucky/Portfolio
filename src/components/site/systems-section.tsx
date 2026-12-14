@@ -10,7 +10,7 @@ export function SystemsSection() {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className={`${sectionWidth} flex min-h-svh scroll-mt-20 flex-col justify-center`}
+      className={`${sectionWidth} flex min-h-svh scroll-mt-20 flex-col justify-center pt-4 md:pt-10`}
     >
       <div className="flex flex-wrap items-center justify-start gap-4">
         <p className="flex items-center gap-2 text-sm font-semibold tracking-widest text-muted-foreground uppercase">
