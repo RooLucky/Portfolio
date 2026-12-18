@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { ArrowRight, LayoutGrid } from "lucide-react";
+import { LayoutGrid } from "lucide-react";
 import { SpotlightCard, StaggerList } from "@/components/motion/spotlight-card";
+import { RedirectButton } from "@/components/site/redirect-button";
 import { sectionWidth } from "@/lib/layout";
 import { resume } from "@/lib/resume";
 
@@ -17,16 +17,6 @@ export function SystemsSection() {
           <LayoutGrid className="size-4" aria-hidden="true" />
           Systems built
         </p>
-        <Link
-          href="/systems-built"
-          className="flex items-center gap-1.5 text-xs"
-        >
-          View all
-          <ArrowRight
-            className="size-4 transition-transform group-hover/link:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </Link>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
         <h2
@@ -35,6 +25,9 @@ export function SystemsSection() {
         >
           Systems I&apos;ve built.
         </h2>
+        <RedirectButton href="/systems-built">
+          View Projects
+        </RedirectButton>
       </div>
 
       <StaggerList className="mt-12 grid gap-5 sm:grid-cols-2">

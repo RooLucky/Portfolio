@@ -4,23 +4,64 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLenis } from "lenis/react";
-import { X } from "lucide-react";
+import { LayoutGrid, MousePointerClick, X } from "lucide-react";
 import { pagesLabel, type ShowcaseItem } from "@/lib/showcase";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+
+export function ShowcaseHeading() {
+  return (
+    <>
+      <motion.p
+        className="mt-8 flex items-center gap-2 text-sm font-semibold tracking-widest text-muted-foreground uppercase"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease }}
+      >
+        <LayoutGrid className="size-4" aria-hidden="true" />
+        Systems built
+      </motion.p>
+      <motion.h1
+        id="showcase-title"
+        className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease, delay: 0.1 }}
+      >
+        The showcase.
+      </motion.h1>
+      <motion.p
+        className="mt-4 flex items-center gap-2 text-muted-foreground"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease, delay: 0.2 }}
+      >
+        <MousePointerClick className="size-4 shrink-0" aria-hidden="true" />
+        Click a project to see the full page.
+      </motion.p>
+    </>
+  );
+}
 
 /** Card: the top of the page, tilted in perspective; straightens a little on hover. */
 function ShowcaseCard({
   item,
   onOpen,
   priority,
+  index,
 }: {
   item: ShowcaseItem;
   onOpen: () => void;
   priority: boolean;
+  index: number;
 }) {
   return (
-    <li>
+    <motion.li
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, margin: "-60px" }}
+      transition={{ duration: 0.5, ease, delay: (index % 3) * 0.1 }}
+    >
       <button
         type="button"
         onClick={onOpen}
@@ -43,15 +84,28 @@ function ShowcaseCard({
               />
             </div>
           </div>
-          {/* Title overlay: fades in on hover over a smoky gradient. */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end bg-gradient-to-t from-black/70 via-black/30 to-transparent p-4 pt-14 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+          {/* Info overlay: fades in on hover over a smoky gradient. */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/50 to-transparent p-4 pt-16 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
             <span className="text-lg font-semibold text-white drop-shadow">
               {item.title}
             </span>
+            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-white/80">
+              {item.description}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {item.tech.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </button>
-    </li>
+    </motion.li>
   );
 }
 
@@ -118,17 +172,30 @@ function ShowcaseDrawer({
             >
               {item.title}
             </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {item.description}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {item.tech.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-xs font-medium"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
         <div
           data-lenis-prevent
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
         >
-          <div className="mx-auto w-full max-w-5xl px-6 pt-8 pb-16">
-            {item.pages.map((page) => (
-              <figure key={page.image} className="mt-10 first-of-type:mt-0">
+          <div className="mx-auto w-full max-w-5xl px-0 pt-8 pb-16 md:px-6">
+            {item.pages.map((page, i) => (
+              <figure key={`${page.image}-${i}`} className="mt-10 first-of-type:mt-0">
                 {item.pages.length > 1 && (
-                  <figcaption className="mb-3 text-sm font-semibold text-muted-foreground">
+                  <figcaption className="mb-3 px-4 text-sm font-semibold text-muted-foreground md:px-0">
                     {page.label}
                   </figcaption>
                 )}
@@ -204,6 +271,7 @@ export function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
           <ShowcaseCard
             key={item.id}
             item={item}
+            index={i}
             priority={i < 3}
             onOpen={() => show(item.id)}
           />

@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 type Tech = {
   name: string;
-  /** Full-colour logo from devicon (public/tech/*.svg). */
   file: string;
   invertInDark?: boolean;
   description: string;
@@ -66,14 +66,17 @@ const stack: Tech[] = [
   },
 ];
 
-function TechItem({ tech, align }: { tech: Tech; align: "start" | "center" | "end" }) {
+function TechItem({ tech, align, index }: { tech: Tech; align: "start" | "center" | "end"; index: number }) {
   const [open, setOpen] = useState(false);
   const show = () => setOpen(true);
   return (
-    <li
+    <motion.li
       className="relative"
       onPointerEnter={show}
       onPointerLeave={() => setOpen(false)}
+      initial={{ opacity: 0, x: 12, scale: 0.3 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.15, ease: "easeOut", delay: 0.8 + index * 0.12 }}
     >
       <button
         type="button"
@@ -108,7 +111,7 @@ function TechItem({ tech, align }: { tech: Tech; align: "start" | "center" | "en
           <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{tech.description}</p>
         </div>
       </div>
-    </li>
+    </motion.li>
   );
 }
 
@@ -123,6 +126,7 @@ export function TechStack() {
           <TechItem
             key={tech.name}
             tech={tech}
+            index={i}
             align={i === 0 ? "start" : i === stack.length - 1 ? "end" : "center"}
           />
         ))}

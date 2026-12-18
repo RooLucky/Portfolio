@@ -68,10 +68,7 @@ export function StaggerList({ className, children }: { className?: string; child
     if (!section) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setRevealed(true);
-          observer.disconnect();
-        }
+        setRevealed(entry.isIntersecting);
       },
       // Shrink the viewport to its top 20% strip: the section only intersects
       // it once its top edge is in the top fifth of the screen (past the sticky header).

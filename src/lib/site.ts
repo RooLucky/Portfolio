@@ -10,7 +10,7 @@ export const site = {
   socials: {
     github: "https://github.com/RooLucky",
     jobstreet: "https://ph.jobstreet.com/profiles/alrojohn-mercado-j6lnYFz0pl",
-    // Opens a new Gmail message addressed to Alro.
+    linkedin: "https://www.linkedin.com/in/alro-john-mercado-b676172ba/",
     email: "https://mail.google.com/mail/?view=cm&fs=1&to=alromercado08@gmail.com",
   },
   contact: {

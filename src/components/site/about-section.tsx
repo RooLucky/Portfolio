@@ -1,6 +1,11 @@
 import { sectionWidth } from "@/lib/layout";
 import { Briefcase, GraduationCap, Sparkles } from "lucide-react";
-import { Reveal, RevealGroup, RevealWords } from "@/components/motion/reveal";
+import {
+  Reveal,
+  RevealGroup,
+  RevealOnView,
+  RevealWords,
+} from "@/components/motion/reveal";
 import { resume } from "@/lib/resume";
 
 function Heading({
@@ -57,7 +62,7 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className={`${sectionWidth} flex min-h-[calc(100dvh-5rem)] scroll-mt-20 flex-col justify-center pt-4`}
+      className={`${sectionWidth} flex min-h-[calc(100dvh-5rem)] scroll-mt-20 flex-col justify-center pt-4 md:py-2 py-24`}
     >
       <RevealGroup stagger={0.14}>
         <Reveal
@@ -110,25 +115,17 @@ export function AboutSection() {
           ))}
         </Reveal>
 
-        <Reveal
-          kind="fade"
-          stagger={0.2}
-          className="mt-12 grid gap-14 md:grid-cols-2"
-        >
-          <Reveal kind="fade" stagger={0.12}>
-            <Heading icon={Briefcase}>Experience</Heading>
-            <Reveal
-              as="ol"
-              kind="fade"
-              stagger={0.15}
-              className="relative space-y-6 pl-6"
-            >
+        <div className="mt-12 grid gap-14 md:grid-cols-2">
+          <div>
+            <RevealOnView kind="up">
+              <Heading icon={Briefcase}>Experience</Heading>
+            </RevealOnView>
+            <ol className="relative space-y-6 pl-6">
               <Rail />
               {resume.experience.map((job) => (
-                <Reveal
+                <RevealOnView
                   as="li"
                   kind="left"
-                  stagger={0.08}
                   key={job.role + job.company}
                   className="relative"
                 >
@@ -139,30 +136,24 @@ export function AboutSection() {
                   </p>
                   <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
                     {job.highlights.map((h) => (
-                      <Reveal as="li" kind="left" key={h}>
-                        {h}
-                      </Reveal>
+                      <li key={h}>{h}</li>
                     ))}
                   </ul>
-                </Reveal>
+                </RevealOnView>
               ))}
-            </Reveal>
-          </Reveal>
+            </ol>
+          </div>
 
-          <Reveal kind="fade" stagger={0.12}>
-            <Heading icon={GraduationCap}>Education</Heading>
-            <Reveal
-              as="ol"
-              kind="fade"
-              stagger={0.15}
-              className="relative space-y-6 pl-6"
-            >
+          <div>
+            <RevealOnView kind="up">
+              <Heading icon={GraduationCap}>Education</Heading>
+            </RevealOnView>
+            <ol className="relative space-y-6 pl-6">
               <Rail />
               {resume.education.map((ed) => (
-                <Reveal
+                <RevealOnView
                   as="li"
                   kind="right"
-                  stagger={0.08}
                   key={ed.degree}
                   className="relative"
                 >
@@ -172,21 +163,19 @@ export function AboutSection() {
                   <p className="text-muted-foreground">{ed.period}</p>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {ed.notes.map((note) => (
-                      <Reveal
-                        as="li"
-                        kind="pop"
+                      <li
                         key={note}
                         className="rounded-full bg-muted px-3 py-1 text-sm"
                       >
                         {note}
-                      </Reveal>
+                      </li>
                     ))}
                   </ul>
-                </Reveal>
+                </RevealOnView>
               ))}
-            </Reveal>
-          </Reveal>
-        </Reveal>
+            </ol>
+          </div>
+        </div>
       </RevealGroup>
     </section>
   );

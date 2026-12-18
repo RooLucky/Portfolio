@@ -16,12 +16,9 @@ export function useSectionRevealed(ref: React.RefObject<Element | null>) {
     if (!section) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setRevealed(true);
-          observer.disconnect();
-        }
+        setRevealed(entry.isIntersecting);
       },
-      { rootMargin: "0px 0px -80% 0px" },
+      { rootMargin: "0px 0px -40% 0px" },
     );
     observer.observe(section);
     return () => observer.disconnect();
@@ -108,6 +105,45 @@ export function RevealGroup({
       initial={reduce ? false : "hidden"}
       animate={revealed || reduce ? "shown" : "hidden"}
       variants={{ hidden: {}, shown: { transition: { staggerChildren: stagger, delayChildren: delay } } }}
+    >
+      {children}
+    </Component>
+  );
+}
+
+/**
+ * Like <Reveal> but triggers itself via whileInView instead of relying on a
+ * parent <RevealGroup>. Each item animates independently when it scrolls into
+ * the viewport — better for long sections on mobile where content below the
+ * fold shouldn't animate until visible.
+ */
+export function RevealOnView({
+  as = "div",
+  kind = "up",
+  stagger,
+  delay,
+  className,
+  children,
+  ...rest
+}: {
+  as?: Tag;
+  kind?: Kind;
+  stagger?: number;
+  delay?: number;
+  className?: string;
+  children?: React.ReactNode;
+} & Omit<React.HTMLAttributes<HTMLElement>, "children" | "className" | keyof React.DOMAttributes<HTMLElement>>) {
+  const reduce = useReducedMotion();
+  const Component = motion[as] as unknown as typeof motion.div;
+  const v = variantsFor(kind, stagger, delay);
+  return (
+    <Component
+      className={className}
+      initial={reduce ? false : "hidden"}
+      whileInView="shown"
+      variants={v}
+      viewport={{ once: false, margin: "-80px" }}
+      {...rest}
     >
       {children}
     </Component>
