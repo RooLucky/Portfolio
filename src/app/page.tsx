@@ -34,13 +34,17 @@ export default function Home() {
                   className="text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-[3.25rem]"
                 >
                   <TypewriterEffect
-                    words={[{ text: "Full stack" }, { text: "Developer" }]}
+                    words={[
+                      { text: "Full" },
+                      { text: "Stack" },
+                      { text: "Developer" },
+                    ]}
                     className="text-4xl font-extrabold tracking-tight sm:text-[3.25rem] !justify-start"
                     cursorClassName="bg-foreground h-8 sm:h-12"
                   />
                 </h1>
                 <p className="mt-5 text-lg leading-relaxed font-medium">
-                  Hi, I&apos;m Alro John. A Fullstack Developer based in
+                  Hi, I&apos;m Alro John. A Full stack Developer based in
                   Philippines. <span aria-hidden="true">📍</span>
                 </p>
                 <div className="mt-5 flex justify-center gap-4 md:justify-start">

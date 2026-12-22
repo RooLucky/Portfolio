@@ -14,9 +14,9 @@ type Tech = {
 
 const stack: Tech[] = [
   {
-    name: "Firebase",
-    file: "firebase",
-    description: "Google's backend platform: auth, realtime database, storage and hosting without running your own servers.",
+    name: "MySQL",
+    file: "mysql",
+    description: "A widely used open-source relational database for web applications, known for speed and reliability.",
   },
   {
     name: "PostgreSQL",
@@ -44,20 +44,10 @@ const stack: Tech[] = [
     description: "A declarative JavaScript library for building interactive user interfaces with reusable components.",
   },
   {
-    name: "SolidJS",
-    file: "solidjs",
-    description: "A fast reactive UI library with fine-grained updates and no virtual DOM.",
-  },
-  {
     name: "Next.js",
     file: "nextjs",
     invertInDark: true,
     description: "The React framework for production: routing, server rendering and full-stack features built in.",
-  },
-  {
-    name: "Svelte",
-    file: "svelte",
-    description: "A compiler-based UI framework that turns components into small, fast vanilla JavaScript.",
   },
   {
     name: "Laravel",
