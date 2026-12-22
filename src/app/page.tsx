@@ -35,7 +35,7 @@ export default function Home() {
                 >
                   <TypewriterEffect
                     words={[{ text: "Full stack" }, { text: "Developer" }]}
-                    className="text-4xl font-extrabold tracking-tight sm:text-[3.25rem] !justify-center md:!justify-start"
+                    className="text-4xl font-extrabold tracking-tight sm:text-[3.25rem] !justify-start"
                     cursorClassName="bg-foreground h-8 sm:h-12"
                   />
                 </h1>

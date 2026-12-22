@@ -39,6 +39,11 @@ const stack: Tech[] = [
     description: "Google's full-featured framework for building large, structured single-page web applications.",
   },
   {
+    name: "React",
+    file: "react",
+    description: "A declarative JavaScript library for building interactive user interfaces with reusable components.",
+  },
+  {
     name: "SolidJS",
     file: "solidjs",
     description: "A fast reactive UI library with fine-grained updates and no virtual DOM.",
