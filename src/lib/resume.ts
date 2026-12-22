@@ -43,11 +43,12 @@ export const resume = {
     { name: "Learning Management System", short: "LMS", description: "Supports online learning modules and educational content delivery." },
   ],
   certifications: [
-    { name: "Introduction to Claude Code", issuer: "Claude", date: "Aug 2026" },
-    { name: "Azure: Create a Virtual Machine and Deploy a Web Server", issuer: "Microsoft Azure", date: "Oct 2026" },
-    { name: "Microsoft AI & ML Engineering", issuer: "Microsoft", date: "Oct 2026" },
-    { name: "Google Project Management: Professional Certificate", issuer: "Google", date: "Oct 2026" },
-    { name: "IBM Data Analyst Professional Certificate", issuer: "IBM", date: "Oct 2026" },
-    { name: "Competency in Data Analysis Essentials", issuer: "CompTIA", date: "Oct 2026" },
+    { name: "Introduction to Claude Code", issuer: "Claude", date: "Aug 2026", pdf: "/certificates/claude.pdf" },
+    { name: "Azure: Create a Virtual Machine and Deploy a Web Server", issuer: "Microsoft Azure", date: "Oct 2026", pdf: "/certificates/azure.pdf" },
+    { name: "Microsoft AI & ML Engineering", issuer: "Microsoft", date: "Oct 2026", pdf: "/certificates/microsoft-ai-ml.pdf" },
+    { name: "Google Project Management: Professional Certificate", issuer: "Google", date: "Oct 2026", pdf: "/certificates/google-pm.pdf" },
+    { name: "IBM Data Analyst Professional Certificate", issuer: "IBM", date: "Oct 2026", pdf: "/certificates/ibm.pdf" },
+    { name: "Competency in Data Analysis Essentials", issuer: "CompTIA", date: "Oct 2026", pdf: "/certificates/comptia.pdf" },
+    { name: "WordPress for Beginners", issuer: "WordPress", date: "Oct 2026", pdf: "/certificates/wordpress.pdf" },
   ],
 } as const;

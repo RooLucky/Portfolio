@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { IbmLogo } from "@/components/site/ibm-logo";
 import { MicrosoftLogo } from "@/components/site/microsoft-logo";
-import { SiClaude, SiComptia, SiDrizzle, SiShadcnui } from "react-icons/si";
+import { SiClaude, SiComptia, SiDrizzle, SiShadcnui, SiWordpress } from "react-icons/si";
 
 /** A logo is either a file in public/tech or an inline icon. */
 export type Logo = { src: string; invert?: boolean } | { icon: ReactNode; wide?: boolean };
@@ -46,4 +46,5 @@ export const issuerLogos: Record<string, Logo> = {
   Google: img("google"),
   IBM: { icon: <IbmLogo className="size-full" />, wide: true },
   CompTIA: { icon: <SiComptia className="h-auto w-full shrink-0 text-[#C8202F]" />, wide: true },
+  WordPress: { icon: <SiWordpress className="size-full text-[#21759B]" /> },
 };

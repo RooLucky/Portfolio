@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Award, Cpu } from "lucide-react";
 import { Marquee } from "@/components/motion/marquee";
+import { RedirectButton } from "@/components/site/redirect-button";
 import { issuerLogos, technologies, type Logo } from "@/lib/ecosystem";
 import { sectionWidth } from "@/lib/layout";
 import { resume } from "@/lib/resume";
@@ -83,7 +84,10 @@ export function CertificationsSection() {
       </div>
 
       <div className="mt-14">
-        <RowLabel icon={Award}>Certifications</RowLabel>
+        <div className="flex items-center justify-between">
+          <RowLabel icon={Award}>Certifications</RowLabel>
+          <RedirectButton href="/certifications">View Certifications</RedirectButton>
+        </div>
         <Marquee reverse duration={80}>
           {resume.certifications.map((c) => (
             <div
@@ -105,6 +109,7 @@ export function CertificationsSection() {
           ))}
         </Marquee>
       </div>
+
     </section>
   );
 }
