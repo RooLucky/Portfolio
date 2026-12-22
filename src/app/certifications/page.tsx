@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -37,6 +37,11 @@ function LogoMark({ logo, label, size = 44 }: { logo: Logo; label: string; size?
 export default function CertificationsPage() {
   const [openPdf, setOpenPdf] = useState<string | null>(null);
   const [openTitle, setOpenTitle] = useState("");
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768 || "ontouchstart" in window);
+  }, []);
 
   return (
     <>
@@ -112,7 +117,11 @@ export default function CertificationsPage() {
               </button>
             </div>
             <iframe
-              src={openPdf}
+              src={
+                isMobile
+                  ? `https://docs.google.com/gview?url=${encodeURIComponent(window.location.origin + openPdf)}&embedded=true`
+                  : openPdf
+              }
               title={openTitle}
               className="size-full"
               style={{ height: "calc(100% - 57px)" }}

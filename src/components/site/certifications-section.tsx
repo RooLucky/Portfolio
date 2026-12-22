@@ -84,8 +84,11 @@ export function CertificationsSection() {
       </div>
 
       <div className="mt-14">
-        <div className="flex items-center justify-between">
-          <RowLabel icon={Award}>Certifications</RowLabel>
+        <div className="mb-6 flex items-center justify-between">
+          <p className="flex items-center gap-2 text-sm font-semibold tracking-widest text-muted-foreground uppercase">
+            <Award className="size-4" aria-hidden="true" />
+            Certifications
+          </p>
           <RedirectButton href="/certifications">View Certifications</RedirectButton>
         </div>
         <Marquee reverse duration={80}>
