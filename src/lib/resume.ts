@@ -41,6 +41,7 @@ export const resume = {
     { name: "Ticketing Management System", short: "TMS", description: "Creates, assigns and tracks support tickets from request to resolution, with status updates and reporting." },
     { name: "Event Management System", short: "EMS", description: "Handles event registrations, scheduling and participant coordination." },
     { name: "Learning Management System", short: "LMS", description: "Supports online learning modules and educational content delivery." },
+    { name: "Remove Background", short: "RBG", description: "An AI-powered background removal tool using OpenAI image models, with a Next.js frontend and Python backend." },
   ],
   certifications: [
     { name: "Introduction to Claude Code", issuer: "Claude", date: "Aug 2026", pdf: "/certificates/claude.pdf" },

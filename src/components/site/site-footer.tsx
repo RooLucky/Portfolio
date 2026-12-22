@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUp, Mail, MapPin } from "lucide-react";
 import { SiGithub } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 import { DrawerItem, DrawerReveal } from "@/components/motion/drawer-reveal";
 import { CurrentYear } from "@/components/site/current-year";
 import { JobstreetIcon } from "@/components/site/jobstreet-icon";
@@ -30,7 +31,7 @@ export function SiteFooter({ base = "" }: { base?: string }) {
               <span className="text-lg font-medium">{site.brand}</span>
             </a>
             <p className="mt-4 max-w-xs text-muted-foreground">
-              Fullstack Developer building enterprise web and mobile
+              Full-stack Developer building enterprise web and mobile
               applications from the Philippines.
             </p>
             <p className="mt-4 inline-flex items-center gap-2 text-sm font-medium">
@@ -88,6 +89,15 @@ export function SiteFooter({ base = "" }: { base?: string }) {
                   className={linkClass}
                 >
                   <SiGithub className="size-6" />
+                </a>
+                <a
+                  href={site.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className={linkClass}
+                >
+                  <FaLinkedin className="size-6" />
                 </a>
                 <a
                   href={site.socials.jobstreet}

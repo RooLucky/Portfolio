@@ -204,6 +204,21 @@ export const showcase: ShowcaseItem[] = [
       },
     ],
   },
+  {
+    id: "remove-bg",
+    title: "Remove Background",
+    description:
+      "An AI-powered background removal tool with a Next.js frontend and Python backend. Supports PNG, JPG and WebP up to 100 MB, with optional AI enhancement using OpenAI image models. Images are processed in memory and never stored.",
+    tech: ["Next.js", "Python", "OpenAI API", "Tailwind CSS"],
+    pages: [
+      {
+        label: "App",
+        image: "/systems/remove-bg.webp",
+        width: 2000,
+        height: 1533,
+      },
+    ],
+  },
 ];
 
 /** Short label for a card: the single page's type, or how many pages there are. */
