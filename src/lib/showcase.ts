@@ -17,6 +17,7 @@ export type ShowcaseItem = {
   title: string;
   description: string;
   tech: string[];
+  credit?: { label: string; url: string };
   pages: ShowcasePage[];
 };
 
@@ -208,8 +209,9 @@ export const showcase: ShowcaseItem[] = [
     id: "remove-bg",
     title: "Remove Background",
     description:
-      "An AI-powered background removal tool with a Next.js frontend and Python backend. Supports PNG, JPG and WebP up to 100 MB, with optional AI enhancement using OpenAI image models. Images are processed in memory and never stored.",
+      "An AI-powered background removal tool with a Next.js frontend and Python backend. Supports PNG, JPG and WebP up to 100 MB, with custom background colors or images, edge softening, and optional AI enhancement using OpenAI image models. Images are processed in memory and never stored.",
     tech: ["Next.js", "Python", "OpenAI API", "Tailwind CSS"],
+    credit: { label: "danielgatis/rembg", url: "https://github.com/danielgatis/rembg" },
     pages: [
       {
         label: "App",

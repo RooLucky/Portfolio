@@ -185,6 +185,19 @@ function ShowcaseDrawer({
                 </span>
               ))}
             </div>
+            {item.credit && (
+              <p className="mt-3 text-xs text-muted-foreground">
+                Built with{" "}
+                <a
+                  href={item.credit.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-foreground transition-colors"
+                >
+                  {item.credit.label}
+                </a>
+              </p>
+            )}
           </div>
         </div>
         <div
