@@ -1,8 +1,12 @@
+import Image from "next/image";
+import Link from "next/link";
 import { LayoutGrid } from "lucide-react";
+import { Marquee } from "@/components/motion/marquee";
 import { SpotlightCard, StaggerList } from "@/components/motion/spotlight-card";
 import { RedirectButton } from "@/components/site/redirect-button";
 import { sectionWidth } from "@/lib/layout";
 import { resume } from "@/lib/resume";
+import { showcase } from "@/lib/showcase";
 
 /** Systems built at work. Uses id="projects" so the header's Projects link lands here. */
 export function SystemsSection() {
@@ -28,6 +32,33 @@ export function SystemsSection() {
         <RedirectButton href="/systems-built">
           View Projects
         </RedirectButton>
+      </div>
+
+      {/* Live projects: hero screenshots sliding past, grab to scrub. */}
+      <div className="mt-10">
+        <p className="mb-5 text-sm font-medium text-muted-foreground">
+          Featured work
+        </p>
+        <Marquee duration={65} className="py-1">
+          {showcase.map((project) => (
+            <Link
+              key={project.id}
+              href={`/systems-built#${project.id}`}
+              className="group/slide mx-3 block w-72 shrink-0"
+            >
+              <div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-muted shadow-sm transition-shadow duration-300 group-hover/slide:shadow-lg">
+                <Image
+                  src={project.pages[0].image}
+                  alt={project.title}
+                  fill
+                  sizes="288px"
+                  className="object-cover object-top transition-transform duration-500 group-hover/slide:scale-105"
+                />
+              </div>
+              <p className="mt-2 text-sm font-medium">{project.title}</p>
+            </Link>
+          ))}
+        </Marquee>
       </div>
 
       <StaggerList className="mt-12 grid gap-5 sm:grid-cols-2">

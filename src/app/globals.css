@@ -248,3 +248,11 @@ html,
 body {
   overflow-x: clip;
 }
+
+/* Custom cursor (components/motion/custom-cursor.tsx) replaces the native one,
+   but only where there is a real pointer. Touch devices keep their default. */
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}

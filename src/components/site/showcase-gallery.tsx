@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { LayoutGrid, MousePointerClick, X } from "lucide-react";
 import { pagesLabel, type ShowcaseItem } from "@/lib/showcase";
+import { TechIcons } from "@/components/site/tech-icons";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -92,16 +93,7 @@ function ShowcaseCard({
             <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-white/80">
               {item.description}
             </p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {item.tech.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
+            <TechIcons tech={item.tech} variant="overlay" />
           </div>
         </div>
       </button>
@@ -175,16 +167,7 @@ function ShowcaseDrawer({
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {item.description}
             </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {item.tech.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-xs font-medium"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
+            <TechIcons tech={item.tech} variant="drawer" />
             {item.credit && (
               <p className="mt-3 text-xs text-muted-foreground">
                 Built with{" "}

@@ -8,6 +8,7 @@ import {
   HeroTextEntrance,
   HeroPhotoEntrance,
 } from "@/components/motion/hero-entrance";
+import { GsapScroll } from "@/components/motion/gsap-scroll";
 import { JobstreetIcon } from "@/components/site/jobstreet-icon";
 import { ProfileBubble } from "@/components/site/profile-bubble";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -19,6 +20,7 @@ import { site } from "@/lib/site";
 export default function Home() {
   return (
     <>
+      <GsapScroll />
       <SiteHeader />
       <main className="flex flex-1 flex-col">
         <section
